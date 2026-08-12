@@ -1,0 +1,73 @@
+coders : 1-2-3
+dongle: c - 1 - a / a - 2 - b / b - 3 - c
+supposons 2 tours de compilation
+
+scheduler : fifo
+depart de duree de vie 150ms.
+temps de compilation: 20ms
+temps de debug: 20ms
+temps de refactor: 20ms
+cooldown (repos de dongle apres relache): 20ms
+1 est entre en premier donc 1 compile en premier.
+1 - 2 - 3 etc...
+
+1 prend c (gauche) et a (droite)
+1 compile = 20
+donc dongle c, a libres = 40
+1 debug = 50
+1 refactor = 50
+2 prend a, b = 40
+2 compile = 60
+donc dongle a, b libres = 80
+2 debug = 90
+2 refactor = 100
+3 prend b, c = 80
+3 compile = 100
+dongle c, b libres = 120
+3 debug = 130
+3 refactor = 140
+1 prend a, c = 120
+1 compile = 140
+[finished for 1]
+donc dongle a, c de nouveaux libres = 160
+[time out 150 : 2 et 3 meurent]
+
+donc ---- finished
+
+
+coders : 1-2-3
+dongle: c - 1 - a / a - 2 - b / b - 3 - c
+supposons 2 tours de compilation
+
+scheduler : edf
+depart de duree de vie 150ms.
+temps de compilation: 20ms
+temps de debug: 10ms
+temps de refactor: 10ms
+cooldown (repos de dongle apres relache): 20ms
+
+1 compile en premier.
+1 - 2 - 3 normalement... (fifo au debut)
+
+1 prend c (gauche) et a (droite)
+1 compile = 20
+donc dongle c, a libres = 40
+1 debug = 50
+1 refactor = 50
+2 prend a, b = 40
+2 compile = 60
+donc dongle a, b libres = 80
+2 debug = 90
+2 refactor = 100
+3 prend b, c = 80
+3 compile = 100
+dongle c, b libres = 120
+3 debug = 130
+3 refactor = 140
+2 prend a, b = 120
+2 compile = 140
+[finished for 2]
+donc dongle a, b de nouveaux libres = 160
+[time out 150 : 1 et 3 meurent]
+
+donc ---- finished

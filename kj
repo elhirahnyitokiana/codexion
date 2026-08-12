@@ -1,0 +1,26 @@
+1. La demande, c'est l'exécution d'une fonction
+Quand un thread Coder veut un dongle, il appelle une fonction dédiée à la réservation (par exemple request_dongle()).
+
+La "demande" se concrétise à l'instant précis où le thread rentre dans cette fonction et verrouille le mutex du dongle.
+
+2. Le déroulement exact d'une demande
+Pour que la demande soit enregistrée de manière sûre et sans bug de concurrence (race condition), le thread suit toujours ces 4 étapes :
+
+Étape A : Prendre le verrou (Mutex)
+Pour toucher à la file d'attente du dongle, le thread doit d'abord verrouiller le pthread_mutex_t du dongle. Cela garantit qu'un seul thread à la fois modifie la file d'attente.
+
+Étape B : S'inscrire (Poser sa demande)
+Une fois le mutex verrouillé, le thread enregistre sa présence :
+
+Soit en ajoutant son ID à la fin du tableau/file du dongle (Méthode 1).
+
+Soit en enregistrant son timestamp actuel get_time() dans la structure de demande (Méthode 2).
+
+C'est cet acte d'inscription sous mutex qui officialise sa demande et son heure/ordre d'arrivée !
+
+Étape C : Attendre son tour
+Le thread vérifie s'il peut immédiatement utiliser le dongle.
+Si ce n'est pas son tour (ou que le dongle est occupé / en cooldown), il s'endort sur une pthread_cond_t. Pendant qu'il dort, il relâche le mutex pour que les autres threads puissent à leur tour faire leur demande !
+
+Étape D : Réveil et confirmation
+Quand un autre thread libère le dongle, il prévient les autres. Le thread se réveille, réacquiert le mutex, et vérifie s'il est devenu le premier dans la file. Si oui, sa demande est comblée !
