@@ -14,9 +14,9 @@ void    fifo_push(t_fifo *q, int id_coder)
     q->count++;
 }
 
-void    fifo_push_time(t_fifo *q, long coder_time)
+void    fifo_push_time(t_fifo *q, int coder_time)
 {
-
+    
 }
 
 int    fifo_check(t_fifo *q)
@@ -33,11 +33,4 @@ void fifo_pop(t_fifo *q)
         q->head = (q->head + 1) % param.number_coder;
         q->count--;
     }
-}
-
-long    get_time()
-{
-    struct  timeval    tv;
-    gettimeofday(&tv, NULL);
-    return (tv.tv_sec*1000 + tv.tv_usec/1000);
 }

@@ -1,13 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tools.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/27 12:18:07 by eralaima          #+#    #+#             */
+/*   Updated: 2026/08/27 12:18:08 by eralaima         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
 int	ft_isdigit(char *s)
 {
+	int	r;
+	r = 0;
     if(!s || s[0] == '\0')
         return (0);
     for(int i = 0; s[i] != '\0'; i++)
     {
 	    if (s[i] >= '0' && s[i] <= '9')
-	    	return (1);
+	    	r = 1;
     }
-	return (0);
+	return (r);
 }
 
 char	*ft_tolower(char *s)
@@ -50,4 +66,11 @@ int	ft_atoi(const char *nptr)
             return 0;
     }
 	return (result * sign);
+}
+
+int	is_fifo(t_param *param)
+{
+	if (strcmp(ft_tolower(param->scheduler), "fifo") == 0)
+		return (1);
+	return(0);
 }

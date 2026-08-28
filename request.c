@@ -1,26 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   request.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/27 12:21:49 by eralaima          #+#    #+#             */
+/*   Updated: 2026/08/27 22:01:55 by eralaima         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
-void    request_dongle(int id_coder)
+void    compiling(t_coder *coder)
 {
-    pthread_mutex_lock(&g_dongle.mutex);
-    fifo_push(id_coder);
-    g_dongle.timestamp = get_time();
-    fifo_push_time(g_dongle.timestamp);
-    while(g_dongle.is_busy)
-        pthread_cond_wait(&g_dongle.cond, &g_dongle.mutex);
-    fifo_check(&g_dongle.queue);
-    fifo_pop(&g_dongle.queue);
-    g_dongle.is_busy = 1;
-    printf("[%4ld ms] Coders %d has taken a dongle\n", get_time() - start, id_coder);
-    pthread_mutex_unlock(&g_dongle.mutex);
+    set_compilation(coder);
+    routine_output(coder->param, ACT_COMPILING, coder->id);
+    usleep(coder->param->t_compile*1000);
+    coder->is_compiled += 1;
+    if (coder->is_compiled >= coder->param->number_coder)
+        set_finished(coder);
 }
 
-void    compiling(int id_coder)
+void    debuging(t_coder *coder)
 {
-    while(get_time() < param.t_compile)
-    {
-        usleep(param.t_compile);
-    }
-    printf("[%4ld ms] Coders %d has compiling\n", get_time() - start, id_coder);
+    routine_output(coder->param, ACT_DEBUGING, coder->id);
+    usleep(coder->param->t_debug*1000); 
+}
 
+void    refactoring(t_coder *coder)
+{
+    routine_output(coder->param, ACT_REFACTORING, coder->id);
+    usleep(coder->param->t_refactor*1000);
 }
