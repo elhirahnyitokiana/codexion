@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:17:37 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/14 17:44:57 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:42:28 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,7 @@ void		destroy(t_param *param);
 void		create_thread(t_param *param);
 void		join(t_param *param);
 void		*routine(void *arg);
-void    	*burnout(void *arg);
+void		*burnout(void *arg);
 void		routine_output(t_param *param, char *act, int i);
 int			is_fifo(t_param *param);
 int			take_dongle(t_coder *coder);
@@ -149,6 +149,6 @@ int			compare(t_coder *coder_a, t_coder *coder_b);
 void		swap(t_coder **tab, int i, int j);
 void		check_deadline(t_heap *heap, int i);
 int			heap(t_param *param, t_coder *coder, char *act);
-int    		check_burnout(t_param *param, int *finish_count);
+int			check_burnout(t_param *param, int *finish_count);
 
 #endif

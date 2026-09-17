@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   about_thread.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:17:30 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/14 11:16:18 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:53:57 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void	init_mutex(t_param *param)
 		pthread_mutex_init(&param->dongle[i].mutex, NULL);
 		pthread_mutex_init(&param->coder[i].mutex_deadline, NULL);
 		pthread_mutex_init(&param->coder[i].mutex_last_compile, NULL);
-		pthread_mutex_init(&param->coder[i].mutex_deadline, NULL);
 		pthread_mutex_init(&param->coder[i].mutex_is_finished, NULL);
 		i++;
 	}
@@ -31,6 +30,7 @@ void	init_mutex(t_param *param)
 	pthread_mutex_init(&param->heap->mutex, NULL);
 	pthread_cond_init(&param->fifo->cond, NULL);
 	pthread_cond_init(&param->heap->cond, NULL);
+	pthread_mutex_init(&param->mutex_is_running, NULL);
 }
 
 void	destroy(t_param *param)
@@ -39,6 +39,8 @@ void	destroy(t_param *param)
 	pthread_mutex_destroy(&param->heap->mutex);
 	pthread_cond_destroy(&param->fifo->cond);
 	pthread_cond_destroy(&param->heap->cond);
+	pthread_cond_destroy(&param->mutex_output);
+	pthread_cond_destroy(&param->mutex_is_running);
 }
 
 void	create_thread(t_param *param)
@@ -49,7 +51,8 @@ void	create_thread(t_param *param)
 	pthread_create(&param->monitoring_burnout, NULL, burnout, param);
 	while (i < param->number_coder)
 	{
-		pthread_create(&param->coder[i].thread_id, NULL, routine, &param->coder[i]);
+		pthread_create(&param->coder[i].thread_id, NULL, routine,
+			&param->coder[i]);
 		i++;
 	}
 }

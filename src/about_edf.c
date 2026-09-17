@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   about_edf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/03 09:37:17 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/15 10:46:25 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:43:13 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,9 @@ void	heap_pop(t_heap *heap, t_coder *coder)
 
 static	int	is_priority(t_param *param, t_coder *coder)
 {
-	int neighbor_left;
-	int	neighbor_right;
-	long long burnout;
+	int			neighbor_left;
+	int			neighbor_right;
+	long long	burnout;
 
 	neighbor_left = (coder->id - 2 + param->number_coder) % param->number_coder;
 	neighbor_right = coder->id % param->number_coder;
@@ -72,12 +72,13 @@ static	int	is_priority(t_param *param, t_coder *coder)
 
 static void	moteur_heap(t_param *param, t_coder *coder)
 {
-	t_heap *heap;
+	t_heap	*heap;
 
 	heap = param->heap;
 	heap_push(heap, coder);
 	pthread_cond_broadcast(&heap->cond);
-	while (get_running(param) == 1 && (is_priority(param, coder) == 0 || take_dongle(coder) != 0))
+	while (get_running(param) == 1 && (is_priority(param, coder) == 0
+			|| take_dongle(coder) != 0))
 	{
 		pthread_mutex_unlock(&heap->mutex);
 		usleep(500);

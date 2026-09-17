@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   about_fifo.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 11:39:15 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/09 15:50:13 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:23:42 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,19 +50,20 @@ static int	fifo_pop(t_fifo *fifo)
 
 static void	fifo_and_queue(t_param *param, t_coder *coder)
 {
+	int	taken;
+
 	fifo_push(param->fifo, coder);
 	while (get_running(param) == 1
-			&& (param->fifo->head->content != coder
-		|| take_dongle(coder) != 0))
+		&& param->fifo->head->content != coder)
+		pthread_cond_wait(&param->fifo->cond, &param->fifo->mutex);
+	taken = 1;
+	while (get_running(param) == 1 && taken != 0)
 	{
-		if (param->fifo->head->content == coder)
-		{
-			pthread_mutex_unlock(&param->fifo->mutex);
+		pthread_mutex_unlock(&param->fifo->mutex);
+		taken = take_dongle(coder);
+		pthread_mutex_lock(&param->fifo->mutex);
+		if (taken != 0)
 			usleep(1000);
-			pthread_mutex_lock(&param->fifo->mutex);
-		}
-		else
-			pthread_cond_wait(&param->fifo->cond, &param->fifo->mutex);
 	}
 	fifo_pop(param->fifo);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   request.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:21:49 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/16 08:43:21 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:41:16 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,6 @@ void	compiling(t_coder *coder)
 	routine_output(coder->param, ACT_COMPILING, coder->id);
 	usleep(coder->param->t_compile * 1000);
 	coder->is_compiled += 1;
-	if (coder->is_compiled >= coder->param->n_compilation)
-		set_finished(coder);
 }
 
 void	debuging(t_coder *coder)
