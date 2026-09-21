@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+        */
+/*   By: horarivo <horarivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:17:21 by eralaima          #+#    #+#             */
-/*   Updated: 2026/09/14 19:09:19 by eralaima         ###   ########.fr       */
+/*   Updated: 2026/09/21 10:37:40 by horarivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
 static int	set_and_check(t_param *param, char **argv)
 {
 	param->number_coder = ft_atoi(argv[1]);
@@ -22,7 +23,7 @@ static int	set_and_check(t_param *param, char **argv)
 	param->cooldown = ft_atoi(argv[7]);
 	if (param->number_coder <= 0 || param->t_burnout <= 0
 		|| param->t_compile <= 0 || param->t_debug <= 0
-		|| param->t_refactor <= 0 || param->n_compilation <= 0
+		|| param->t_refactor <= 0 || param->n_compilation < 0
 		|| param->cooldown < 0)
 		return (0);
 	return (1);
@@ -31,12 +32,10 @@ static int	set_and_check(t_param *param, char **argv)
 int	parse_arg(t_param *param, int argc, char **argv)
 {
 	int	i;
-	
+
 	ft_tolower(argv[8]);
-	if (argc != 9 
-		|| set_and_check(param, argv) == 0
-		|| (strcmp(argv[8], "fifo") != 0
-		&& strcmp(argv[8], "edf") != 0))
+	if (argc != 9 || set_and_check(param, argv) == 0 || (strcmp(argv[8],
+				"fifo") != 0 && strcmp(argv[8], "edf") != 0))
 	{
 		printf("Error of arguments\n");
 		return (0);
