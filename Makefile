@@ -6,7 +6,7 @@
 #    By: eralaima <eralaima@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/08/27 12:17:49 by eralaima          #+#    #+#              #
-#    Updated: 2026/08/28 07:49:07 by eralaima         ###   ########.fr        #
+#    Updated: 2026/09/21 09:39:44 by eralaima         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,14 +17,16 @@ SRCS = main.c \
 	   about_coder.c \
 	   about_thread.c \
 	   about_dongle.c \
-	   time_output.c \
+	   about_fifo.c \
+	   about_edf.c \
+	   about_burnout.c \
+	   edf_tools.c \
 	   routine.c \
 	   getter_routine.c \
-	   setter_routine.c \
-	   request.c
+	   setter_routine.c
 OBJS = $(SRCS:.c=.o)
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -pthread -g
+CFLAGS = -Wall -Werror -Wextra -pthread
 
 all : $(NAME)
 
